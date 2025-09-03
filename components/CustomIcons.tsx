@@ -1,5 +1,5 @@
 import React from 'react';
-import { Svg, Path, Circle, Line, Rect, G } from 'react-native-svg';
+import { Svg, Path, Circle, Line, Rect, G, Defs, LinearGradient, Stop } from 'react-native-svg';
 
 interface IconProps {
   size?: number;
@@ -8,118 +8,237 @@ interface IconProps {
 
 export const AntitabagismoIcon: React.FC<IconProps> = ({ size = 24, color = '#FFFFFF' }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-    {/* Cigarro */}
-    <Rect x="4" y="10" width="14" height="4" rx="2" fill={color} />
-    <Rect x="16" y="11" width="2" height="2" rx="1" fill={color} />
+    <Defs>
+      <LinearGradient id="smokeFree" x1="0%" y1="0%" x2="100%" y2="100%">
+        <Stop offset="0%" stopColor={color} stopOpacity="0.8" />
+        <Stop offset="100%" stopColor={color} stopOpacity="1" />
+      </LinearGradient>
+    </Defs>
     
-    {/* Fumaça */}
-    <Path d="M19 8C19 8 20 7 20 6C20 5 19 4 19 4" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-    <Path d="M21 9C21 9 22 8 22 7C22 6 21 5 21 5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+    {/* Círculo de fundo com gradiente suave */}
+    <Circle cx="12" cy="12" r="11" fill="url(#smokeFree)" opacity="0.1" />
     
-    {/* Sinal de proibido */}
-    <Circle cx="12" cy="12" r="10" stroke={color} strokeWidth="2" fill="none" />
-    <Line x1="4.93" y1="4.93" x2="19.07" y2="19.07" stroke={color} strokeWidth="2" strokeLinecap="round" />
+    {/* Pulmões estilizados */}
+    <Path 
+      d="M8 6C6.5 6 5 7.5 5 9.5V14C5 16 6.5 17.5 8 17.5C8.5 17.5 9 17 9 16.5V8C9 7 8.5 6 8 6Z" 
+      fill={color} 
+      opacity="0.9"
+    />
+    <Path 
+      d="M16 6C17.5 6 19 7.5 19 9.5V14C19 16 17.5 17.5 16 17.5C15.5 17.5 15 17 15 16.5V8C15 7 15.5 6 16 6Z" 
+      fill={color} 
+      opacity="0.9"
+    />
+    
+    {/* Coração no centro simbolizando saúde */}
+    <Path 
+      d="M12 14.5C12 14.5 10 12.5 10 11C10 10 10.5 9.5 11.5 9.5C12 9.5 12 10 12 10S12 9.5 12.5 9.5C13.5 9.5 14 10 14 11C14 12.5 12 14.5 12 14.5Z" 
+      fill={color}
+    />
+    
+    {/* Elementos de ar limpo */}
+    <Circle cx="7" cy="4" r="1" fill={color} opacity="0.6" />
+    <Circle cx="17" cy="4" r="1" fill={color} opacity="0.6" />
+    <Circle cx="4" cy="8" r="0.8" fill={color} opacity="0.4" />
+    <Circle cx="20" cy="8" r="0.8" fill={color} opacity="0.4" />
   </Svg>
 );
 
 export const AlcoolicosIcon: React.FC<IconProps> = ({ size = 24, color = '#FFFFFF' }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-    {/* Taça de vinho */}
-    <Path d="M8 2H16L15 8C15 11.314 12.314 14 9 14H9C5.686 14 3 11.314 3 8L2 2H8Z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    <Path d="M8 2H16" stroke={color} strokeWidth="2" strokeLinecap="round" />
-    <Line x1="9" y1="14" x2="9" y2="20" stroke={color} strokeWidth="2" />
-    <Line x1="6" y1="20" x2="12" y2="20" stroke={color} strokeWidth="2" strokeLinecap="round" />
+    <Defs>
+      <LinearGradient id="recovery" x1="0%" y1="0%" x2="100%" y2="100%">
+        <Stop offset="0%" stopColor={color} stopOpacity="0.8" />
+        <Stop offset="100%" stopColor={color} stopOpacity="1" />
+      </LinearGradient>
+    </Defs>
     
-    {/* Líquido */}
-    <Path d="M4 6C4 6 6 8 8 8C10 8 12 6 14 6" stroke={color} strokeWidth="1.5" strokeLinecap="round" fill="none" />
+    {/* Círculo de apoio */}
+    <Circle cx="12" cy="12" r="10" stroke={color} strokeWidth="2" fill="none" opacity="0.3" />
+    
+    {/* Pessoas se apoiando - círculo de apoio */}
+    <Circle cx="12" cy="8" r="2" fill={color} opacity="0.8" />
+    <Path d="M12 10C10 10 8 11 8 13V16H16V13C16 11 14 10 12 10Z" fill={color} opacity="0.8" />
+    
+    {/* Mãos se conectando */}
+    <Path d="M6 12C6 12 8 10 10 12" stroke={color} strokeWidth="2" strokeLinecap="round" fill="none" />
+    <Path d="M18 12C18 12 16 10 14 12" stroke={color} strokeWidth="2" strokeLinecap="round" fill="none" />
+    
+    {/* Símbolo de renovação */}
+    <Path 
+      d="M12 18C12 18 10 19 10 20C10 21 11 22 12 22C13 22 14 21 14 20C14 19 12 18 12 18Z" 
+      fill={color} 
+      opacity="0.6"
+    />
   </Svg>
 );
 
 export const SaudeIcon: React.FC<IconProps> = ({ size = 24, color = '#FFFFFF' }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-    {/* Estetoscópio */}
-    <Path d="M11 2C11 2 13 2 13 4C13 6 11 6 11 6" stroke={color} strokeWidth="2" strokeLinecap="round" />
-    <Path d="M5 2C5 2 7 2 7 4C7 6 5 6 5 6" stroke={color} strokeWidth="2" strokeLinecap="round" />
-    <Path d="M11 6V12C11 14.209 9.209 16 7 16H5C2.791 16 1 14.209 1 12V6" stroke={color} strokeWidth="2" strokeLinecap="round" />
-    <Path d="M13 6V12C13 14.209 14.791 16 17 16H19C21.209 16 23 14.209 23 12V6" stroke={color} strokeWidth="2" strokeLinecap="round" />
+    <Defs>
+      <LinearGradient id="health" x1="0%" y1="0%" x2="100%" y2="100%">
+        <Stop offset="0%" stopColor={color} stopOpacity="0.8" />
+        <Stop offset="100%" stopColor={color} stopOpacity="1" />
+      </LinearGradient>
+    </Defs>
     
-    {/* Diafragma */}
-    <Circle cx="20" cy="18" r="3" stroke={color} strokeWidth="2" fill="none" />
-    <Circle cx="20" cy="18" r="1" fill={color} />
+    {/* Cruz médica moderna */}
+    <Rect x="10" y="4" width="4" height="16" rx="2" fill={color} />
+    <Rect x="4" y="10" width="16" height="4" rx="2" fill={color} />
     
-    {/* Coração */}
-    <Path d="M8 10C8 8.5 9 7.5 10.5 7.5C11.5 7.5 12 8 12 8S12.5 7.5 13.5 7.5C15 7.5 16 8.5 16 10C16 12 12 15 12 15S8 12 8 10Z" fill={color} />
+    {/* Círculo de fundo suave */}
+    <Circle cx="12" cy="12" r="11" fill="url(#health)" opacity="0.1" />
+    
+    {/* Pulso cardíaco estilizado */}
+    <Path 
+      d="M3 12H7L9 8L11 16L13 8L15 12H21" 
+      stroke={color} 
+      strokeWidth="2" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+      fill="none"
+      opacity="0.7"
+    />
+    
+    {/* Coração pequeno no centro */}
+    <Path 
+      d="M12 14C12 14 10.5 12.5 10.5 11.5C10.5 11 11 10.5 11.5 10.5C12 10.5 12 11 12 11S12 10.5 12.5 10.5C13 10.5 13.5 11 13.5 11.5C13.5 12.5 12 14 12 14Z" 
+      fill={color}
+      opacity="0.8"
+    />
   </Svg>
 );
 
 export const NotificacaoIcon: React.FC<IconProps> = ({ size = 24, color = '#FFFFFF' }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-    {/* Sino */}
-    <Path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    <Path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <Defs>
+      <LinearGradient id="notification" x1="0%" y1="0%" x2="100%" y2="100%">
+        <Stop offset="0%" stopColor={color} stopOpacity="0.8" />
+        <Stop offset="100%" stopColor={color} stopOpacity="1" />
+      </LinearGradient>
+    </Defs>
     
-    {/* Indicador de notificação */}
-    <Circle cx="18" cy="6" r="3" fill={color} />
-    <Circle cx="18" cy="6" r="1.5" fill="#FF0000" />
+    {/* Sino moderno com cantos arredondados */}
+    <Path 
+      d="M12 2C9 2 6.5 4.5 6.5 7.5C6.5 10.5 5 13 4 15H20C19 13 17.5 10.5 17.5 7.5C17.5 4.5 15 2 12 2Z" 
+      fill={color}
+      opacity="0.9"
+    />
+    
+    {/* Base do sino */}
+    <Rect x="4" y="15" width="16" height="2" rx="1" fill={color} />
+    
+    {/* Ondas de som */}
+    <Path d="M19 8C20 8 21 9 21 10" stroke={color} strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.6" />
+    <Path d="M20 6C22 6 24 8 24 11" stroke={color} strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.4" />
+    
+    {/* Indicador de atividade */}
+    <Circle cx="18" cy="6" r="2.5" fill="#FF4444" opacity="0.9" />
+    <Circle cx="18" cy="6" r="1" fill="#FFFFFF" />
+    
+    {/* Som do sino */}
+    <Path d="M10.5 19C10.5 20.4 11.1 21 12 21C12.9 21 13.5 20.4 13.5 19" stroke={color} strokeWidth="2" strokeLinecap="round" />
   </Svg>
 );
 
 export const EducacaoIcon: React.FC<IconProps> = ({ size = 24, color = '#FFFFFF' }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-    {/* Chapéu de formatura */}
-    <Path d="M22 10L12 5L2 10L12 15L22 10Z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    <Path d="M6 12V16C6 17.1046 8.68629 20 12 20C15.3137 20 18 17.1046 18 16V12" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <Defs>
+      <LinearGradient id="education" x1="0%" y1="0%" x2="100%" y2="100%">
+        <Stop offset="0%" stopColor={color} stopOpacity="0.8" />
+        <Stop offset="100%" stopColor={color} stopOpacity="1" />
+      </LinearGradient>
+    </Defs>
     
-    {/* Borla */}
-    <Line x1="22" y1="10" x2="22" y2="16" stroke={color} strokeWidth="2" />
-    <Circle cx="22" cy="16" r="1" fill={color} />
+    {/* Livro aberto moderno */}
+    <Path 
+      d="M4 6C4 4.9 4.9 4 6 4H10C11.1 4 12 4.9 12 6V18C12 19.1 11.1 20 10 20H6C4.9 20 4 19.1 4 18V6Z" 
+      fill={color} 
+      opacity="0.8"
+    />
+    <Path 
+      d="M20 6C20 4.9 19.1 4 18 4H14C12.9 4 12 4.9 12 6V18C12 19.1 12.9 20 14 20H18C19.1 20 20 19.1 20 18V6Z" 
+      fill={color} 
+      opacity="0.8"
+    />
     
-    {/* Livros */}
-    <Rect x="8" y="18" width="8" height="1" fill={color} />
-    <Rect x="9" y="19" width="6" height="1" fill={color} />
-    <Rect x="10" y="20" width="4" height="1" fill={color} />
+    {/* Páginas */}
+    <Line x1="6" y1="8" x2="10" y2="8" stroke="#FFFFFF" strokeWidth="1" opacity="0.6" />
+    <Line x1="6" y1="10" x2="10" y2="10" stroke="#FFFFFF" strokeWidth="1" opacity="0.6" />
+    <Line x1="6" y1="12" x2="9" y2="12" stroke="#FFFFFF" strokeWidth="1" opacity="0.6" />
+    
+    <Line x1="14" y1="8" x2="18" y2="8" stroke="#FFFFFF" strokeWidth="1" opacity="0.6" />
+    <Line x1="14" y1="10" x2="18" y2="10" stroke="#FFFFFF" strokeWidth="1" opacity="0.6" />
+    <Line x1="14" y1="12" x2="17" y2="12" stroke="#FFFFFF" strokeWidth="1" opacity="0.6" />
+    
+    {/* Estrela de conhecimento */}
+    <Path 
+      d="M12 2L13 6L17 6L14 9L15 13L12 11L9 13L10 9L7 6L11 6L12 2Z" 
+      fill={color} 
+      opacity="0.9"
+    />
   </Svg>
 );
 
 export const FinanceiroIcon: React.FC<IconProps> = ({ size = 24, color = '#FFFFFF' }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-    {/* Cifrão */}
-    <Path d="M12 1V23" stroke={color} strokeWidth="2" strokeLinecap="round" />
-    <Path d="M17 5H9.5C8.57174 5 7.6815 5.36875 7.02513 6.02513C6.36875 6.6815 6 7.57174 6 8.5C6 9.42826 6.36875 10.3185 7.02513 10.9749C7.6815 11.6312 8.57174 12 9.5 12H14.5C15.4283 12 16.3185 12.3687 16.9749 13.0251C17.6312 13.6815 18 14.5717 18 15.5C18 16.4283 17.6312 17.3185 16.9749 17.9749C16.3185 18.6312 15.4283 19 14.5 19H6" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <Defs>
+      <LinearGradient id="finance" x1="0%" y1="0%" x2="100%" y2="100%">
+        <Stop offset="0%" stopColor={color} stopOpacity="0.8" />
+        <Stop offset="100%" stopColor={color} stopOpacity="1" />
+      </LinearGradient>
+    </Defs>
     
-    {/* Seta de crescimento */}
-    <Path d="M18 6L21 3L18 0" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    <Path d="M15 3H21" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+    {/* Carteira moderna */}
+    <Rect x="4" y="8" width="16" height="10" rx="3" fill={color} opacity="0.9" />
+    <Rect x="4" y="6" width="16" height="4" rx="2" fill={color} />
     
-    {/* Gráfico */}
-    <Path d="M3 20L7 16L11 18L15 14" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    {/* Cartões */}
+    <Rect x="6" y="10" width="12" height="2" rx="1" fill="#FFFFFF" opacity="0.3" />
+    <Rect x="6" y="13" width="8" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.5" />
+    
+    {/* Símbolo de moeda */}
+    <Circle cx="16" cy="4" r="3" fill={color} />
+    <Path d="M15 2V6M17 2V6M15.5 3H16.5M15.5 5H16.5" stroke="#FFFFFF" strokeWidth="1" strokeLinecap="round" />
+    
+    {/* Gráfico de crescimento */}
+    <Path d="M2 20L6 16L10 18L14 14L18 16" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity="0.7" />
+    <Circle cx="18" cy="16" r="1.5" fill={color} />
   </Svg>
 );
 
 export const CidadaoIcon: React.FC<IconProps> = ({ size = 24, color = '#FFFFFF' }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-    {/* Prédio governamental */}
-    <Rect x="2" y="8" width="20" height="14" stroke={color} strokeWidth="2" fill="none" />
+    <Defs>
+      <LinearGradient id="citizen" x1="0%" y1="0%" x2="100%" y2="100%">
+        <Stop offset="0%" stopColor={color} stopOpacity="0.8" />
+        <Stop offset="100%" stopColor={color} stopOpacity="1" />
+      </LinearGradient>
+    </Defs>
     
-    {/* Colunas */}
-    <Line x1="6" y1="8" x2="6" y2="22" stroke={color} strokeWidth="2" />
-    <Line x1="10" y1="8" x2="10" y2="22" stroke={color} strokeWidth="2" />
-    <Line x1="14" y1="8" x2="14" y2="22" stroke={color} strokeWidth="2" />
-    <Line x1="18" y1="8" x2="18" y2="22" stroke={color} strokeWidth="2" />
+    {/* Prédio moderno */}
+    <Rect x="3" y="8" width="18" height="13" rx="2" fill={color} opacity="0.9" />
     
-    {/* Telhado/Frontão */}
-    <Path d="M2 8L12 2L22 8" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    {/* Telhado elegante */}
+    <Path d="M2 8L12 3L22 8L20 8L12 4L4 8Z" fill={color} />
     
-    {/* Entrada */}
-    <Rect x="10" y="16" width="4" height="6" fill={color} />
+    {/* Janelas modernas */}
+    <Rect x="6" y="11" width="2" height="3" rx="0.5" fill="#FFFFFF" opacity="0.7" />
+    <Rect x="9" y="11" width="2" height="3" rx="0.5" fill="#FFFFFF" opacity="0.7" />
+    <Rect x="13" y="11" width="2" height="3" rx="0.5" fill="#FFFFFF" opacity="0.7" />
+    <Rect x="16" y="11" width="2" height="3" rx="0.5" fill="#FFFFFF" opacity="0.7" />
     
-    {/* Escadas */}
-    <Line x1="1" y1="22" x2="23" y2="22" stroke={color} strokeWidth="2" />
-    <Line x1="2" y1="20" x2="22" y2="20" stroke={color} strokeWidth="1" />
+    {/* Entrada principal */}
+    <Rect x="10" y="15" width="4" height="6" rx="2" fill="#FFFFFF" opacity="0.8" />
+    <Circle cx="12" cy="17" r="0.5" fill={color} />
     
-    {/* Pessoa */}
-    <Circle cx="12" cy="12" r="1.5" fill={color} />
-    <Path d="M10.5 14.5C10.5 14.5 11 14 12 14C13 14 13.5 14.5 13.5 14.5" stroke={color} strokeWidth="1" strokeLinecap="round" />
+    {/* Base/escadas */}
+    <Rect x="2" y="20" width="20" height="1" rx="0.5" fill={color} opacity="0.6" />
+    <Rect x="4" y="19" width="16" height="1" rx="0.5" fill={color} opacity="0.4" />
+    
+    {/* Símbolo de serviço */}
+    <Circle cx="12" cy="6" r="2" fill={color} />
+    <Path d="M11 5H13M12 4V8" stroke="#FFFFFF" strokeWidth="1" strokeLinecap="round" />
   </Svg>
 );
 
